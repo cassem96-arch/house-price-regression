@@ -1,0 +1,398 @@
+{
+  "author": "Elliot Cassem",
+  "target": "SalePrice",
+  "target_transform": "log1p during training, expm1 before every reported metric",
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": false,
+    "reason": "Sale price is continuous, so the split is a random sample rather than a stratified classification split.",
+    "n_train": 1929,
+    "n_test": 483,
+    "cv_folds": 5,
+    "cv_shuffle": true,
+    "selection_rule": "Lowest training-set 5-fold mean RMSE, in dollars. The test set was not used to choose the model."
+  },
+  "hyperparameters": {
+    "linear_regression": "Ordinary least squares after median/most-frequent imputation, ordinal encoding, one-hot encoding, and standard scaling.",
+    "random_forest": "RandomForestRegressor defaults with n_estimators=300, random_state=42, n_jobs=1.",
+    "gradient_boosting": "HistGradientBoostingRegressor defaults with max_iter=300 and random_state=42.",
+    "tuned_on_test": false
+  },
+  "data": {
+    "name": "Ames, Iowa residential sales, 2006-2010",
+    "citation": "De Cock, D. (2011). Ames, Iowa: Alternative to the Boston Housing Data as an End of Semester Regression Project. Journal of Statistics Education, 19(3).",
+    "url": "https://jse.amstat.org/v19n3/decock/AmesHousing.txt",
+    "sha256": "6cfe6cb525ba437de428653a1040e2aed7d696640bf75203786a6d7a0e67cfcc",
+    "redistributed_in_repo": false,
+    "rows_raw": 2930,
+    "columns_raw": 82,
+    "rows_normal_sale": 2413,
+    "rows_dropped_living_area_over_4000": 1,
+    "rows_modeled": 2412,
+    "excluded_sale_condition_counts": {
+      "Partial": 245,
+      "Abnorml": 190,
+      "Family": 46,
+      "Alloca": 24,
+      "AdjLand": 12
+    },
+    "negative_house_age": 0,
+    "lot_frontage_missing": 451,
+    "lot_frontage_missing_pct": 18.7,
+    "garage_area_cars_correlation": 0.887,
+    "n_predictors": 71,
+    "neighborhood_median_price": {
+      "rule": "neighborhoods with at least 20 normal sales",
+      "highest_neighborhood": "NoRidge",
+      "highest_median": 301750.0,
+      "highest_n": 66,
+      "lowest_neighborhood": "MeadowV",
+      "lowest_median": 89375.0,
+      "lowest_n": 34
+    },
+    "saleprice_all_modeled_homes": {
+      "min": 35000.0,
+      "median": 158750.0,
+      "mean": 175327.41,
+      "max": 625000.0,
+      "skew": 1.595
+    },
+    "train_saleprice_skew": 1.652,
+    "modeling_sample_median_price": 158750.0
+  },
+  "cross_validation": {
+    "median_baseline": {
+      "r2_mean": -0.0604,
+      "r2_std": 0.0227,
+      "rmse_mean": 71775.11,
+      "rmse_std": 5064.53,
+      "mae_mean": 50128.89,
+      "mae_std": 2131.93,
+      "folds": {
+        "r2": [
+          -0.0899,
+          -0.0709,
+          -0.0424,
+          -0.0654,
+          -0.0332
+        ],
+        "rmse": [
+          71372.5,
+          69507.88,
+          80213.42,
+          71064.94,
+          66716.84
+        ],
+        "mae": [
+          50828.8,
+          49127.46,
+          53359.48,
+          49654.65,
+          47674.08
+        ]
+      }
+    },
+    "linear_regression": {
+      "r2_mean": 0.9404,
+      "r2_std": 0.0052,
+      "rmse_mean": 16994.76,
+      "rmse_std": 1355.14,
+      "mae_mean": 11637.19,
+      "mae_std": 611.0,
+      "folds": {
+        "r2": [
+          0.938,
+          0.9335,
+          0.9411,
+          0.9475,
+          0.9421
+        ],
+        "rmse": [
+          17018.26,
+          17324.65,
+          19066.97,
+          15767.73,
+          15796.19
+        ],
+        "mae": [
+          11693.63,
+          11704.57,
+          12584.73,
+          11184.51,
+          11018.5
+        ]
+      }
+    },
+    "random_forest": {
+      "r2_mean": 0.8935,
+      "r2_std": 0.0201,
+      "rmse_mean": 22756.46,
+      "rmse_std": 3602.17,
+      "mae_mean": 14403.34,
+      "mae_std": 1101.19,
+      "folds": {
+        "r2": [
+          0.9095,
+          0.9173,
+          0.8682,
+          0.8817,
+          0.8908
+        ],
+        "rmse": [
+          20570.76,
+          19310.8,
+          28523.47,
+          23684.86,
+          21692.39
+        ],
+        "mae": [
+          14530.5,
+          12714.64,
+          15696.58,
+          14907.75,
+          14167.25
+        ]
+      }
+    },
+    "gradient_boosting": {
+      "r2_mean": 0.9251,
+      "r2_std": 0.0091,
+      "rmse_mean": 19114.62,
+      "rmse_std": 2521.46,
+      "mae_mean": 12801.36,
+      "mae_std": 861.24,
+      "folds": {
+        "r2": [
+          0.9296,
+          0.9329,
+          0.9121,
+          0.9189,
+          0.9317
+        ],
+        "rmse": [
+          18134.84,
+          17397.75,
+          23289.34,
+          19600.91,
+          17150.29
+        ],
+        "mae": [
+          13156.53,
+          11890.53,
+          14067.46,
+          12725.24,
+          12167.04
+        ]
+      }
+    }
+  },
+  "test": {
+    "median_baseline": {
+      "r2": -0.042,
+      "rmse": 71780.4,
+      "mae": 50318.27,
+      "residual_mean": 14412.09,
+      "residual_median": -2000.0,
+      "abs_error_p95": 164400.0,
+      "abs_error_max": 309000.0,
+      "median_abs_pct_error": 23.4,
+      "within_10_pct": 23.2,
+      "within_20_pct": 43.7
+    },
+    "linear_regression": {
+      "r2": 0.939,
+      "rmse": 17373.16,
+      "mae": 11987.06,
+      "residual_mean": 653.7,
+      "residual_median": 670.02,
+      "abs_error_p95": 35318.96,
+      "abs_error_max": 117370.22,
+      "median_abs_pct_error": 5.5,
+      "within_10_pct": 77.2,
+      "within_20_pct": 95.7
+    },
+    "random_forest": {
+      "r2": 0.9196,
+      "rmse": 19940.64,
+      "mae": 13806.5,
+      "residual_mean": 1074.37,
+      "residual_median": -743.33,
+      "abs_error_p95": 41609.39,
+      "abs_error_max": 105405.29,
+      "median_abs_pct_error": 6.1,
+      "within_10_pct": 69.8,
+      "within_20_pct": 92.8
+    },
+    "gradient_boosting": {
+      "r2": 0.9441,
+      "rmse": 16621.34,
+      "mae": 11560.08,
+      "residual_mean": -280.91,
+      "residual_median": -193.72,
+      "abs_error_p95": 33067.76,
+      "abs_error_max": 108745.14,
+      "median_abs_pct_error": 5.1,
+      "within_10_pct": 77.8,
+      "within_20_pct": 94.2
+    }
+  },
+  "best_model_by_cv_rmse": "linear_regression",
+  "best_model_display": "Linear regression",
+  "test_rmse_reduction_vs_median_baseline": 54407.24,
+  "test_rmse_reduction_vs_median_baseline_pct": 75.8,
+  "test_mae_pct_of_modeled_median_price": 7.6,
+  "test_error_by_price_quartile": [
+    {
+      "quartile": "Q1 lowest prices",
+      "n": 125,
+      "mae": 8764.53,
+      "price_min": 45000.0,
+      "price_max": 127000.0
+    },
+    {
+      "quartile": "Q2",
+      "n": 117,
+      "mae": 8675.95,
+      "price_min": 127500.0,
+      "price_max": 157000.0
+    },
+    {
+      "quartile": "Q3",
+      "n": 122,
+      "mae": 11443.0,
+      "price_min": 157500.0,
+      "price_max": 200000.0
+    },
+    {
+      "quartile": "Q4 highest prices",
+      "n": 119,
+      "mae": 19185.33,
+      "price_min": 200500.0,
+      "price_max": 468000.0
+    }
+  ],
+  "permutation_importance_top": [
+    {
+      "feature": "Gr Liv Area",
+      "rmse_increase": 24139.11,
+      "std": 1053.29
+    },
+    {
+      "feature": "Overall Qual",
+      "rmse_increase": 8029.67,
+      "std": 456.99
+    },
+    {
+      "feature": "House Age",
+      "rmse_increase": 6096.55,
+      "std": 397.2
+    },
+    {
+      "feature": "Neighborhood",
+      "rmse_increase": 4157.97,
+      "std": 515.16
+    },
+    {
+      "feature": "MS SubClass",
+      "rmse_increase": 3509.56,
+      "std": 376.4
+    },
+    {
+      "feature": "Overall Cond",
+      "rmse_increase": 2586.06,
+      "std": 477.33
+    },
+    {
+      "feature": "House Style",
+      "rmse_increase": 2493.49,
+      "std": 574.74
+    },
+    {
+      "feature": "Lot Area",
+      "rmse_increase": 2467.75,
+      "std": 655.9
+    },
+    {
+      "feature": "Exterior 2nd",
+      "rmse_increase": 2289.11,
+      "std": 155.43
+    },
+    {
+      "feature": "Total Bsmt SF",
+      "rmse_increase": 2134.57,
+      "std": 379.7
+    },
+    {
+      "feature": "Garage Area",
+      "rmse_increase": 2121.92,
+      "std": 121.3
+    },
+    {
+      "feature": "BsmtFin SF 1",
+      "rmse_increase": 1576.57,
+      "std": 305.44
+    }
+  ],
+  "partial_dependence_features": [
+    "Gr Liv Area",
+    "Overall Qual"
+  ],
+  "linear_regression_largest_standardized_effects": [
+    {
+      "feature": "numeric__Gr Liv Area",
+      "standardized_log1p_coefficient": 0.1303,
+      "approx_pct_price_per_std": 13.9
+    },
+    {
+      "feature": "numeric__Overall Qual",
+      "standardized_log1p_coefficient": 0.0594,
+      "approx_pct_price_per_std": 6.1
+    },
+    {
+      "feature": "numeric__House Age",
+      "standardized_log1p_coefficient": -0.0569,
+      "approx_pct_price_per_std": -5.5
+    },
+    {
+      "feature": "numeric__Overall Cond",
+      "standardized_log1p_coefficient": 0.0454,
+      "approx_pct_price_per_std": 4.6
+    },
+    {
+      "feature": "numeric__Total Bsmt SF",
+      "standardized_log1p_coefficient": 0.0278,
+      "approx_pct_price_per_std": 2.8
+    },
+    {
+      "feature": "nominal__House Style_SLvl",
+      "standardized_log1p_coefficient": 0.0255,
+      "approx_pct_price_per_std": 2.6
+    },
+    {
+      "feature": "numeric__Garage Area",
+      "standardized_log1p_coefficient": 0.025,
+      "approx_pct_price_per_std": 2.5
+    },
+    {
+      "feature": "numeric__BsmtFin SF 1",
+      "standardized_log1p_coefficient": 0.0249,
+      "approx_pct_price_per_std": 2.5
+    }
+  ],
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.10.0",
+    "matplotlib": "3.11.2"
+  },
+  "figures": [
+    "figures/price_distribution.png",
+    "figures/price_by_neighborhood.png",
+    "figures/model_comparison.png",
+    "figures/diagnostics.png",
+    "figures/feature_effects.png",
+    "figures/partial_dependence.png"
+  ]
+}
